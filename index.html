@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Погода — Open-Meteo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Погода сейчас</h1>
+    <p class="subtitle">Данные Open-Meteo. Введите город или нажмите «Моё местоположение».</p>
+
+    <form id="search-form" autocomplete="off">
+      <input id="city-input" type="text" placeholder="Например, Екатеринбург" aria-label="Город" />
+      <button type="submit">Найти</button>
+      <button type="button" id="geo-btn">Моё местоположение</button>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section id="weather" class="weather hidden">
+      <h2 id="place-name"></h2>
+      <div class="current">
+        <div class="temp"><span id="temperature"></span></div>
+        <div class="details">
+          <p id="condition"></p>
+          <p>Влажность: <span id="humidity"></span></p>
+          <p>Ветер: <span id="wind"></span></p>
+        </div>
+      </div>
+      <p class="updated">Обновлено: <span id="updated-at"></span></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
