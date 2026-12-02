@@ -129,7 +129,7 @@ els.geoBtn.addEventListener("click", () => {
   if (!navigator.geolocation) {
     setStatus("Геолокация не поддерживается вашим браузером.", true);
     return;
-  }
+  
   setStatus("Определяю местоположение…");
   navigator.geolocation.getCurrentPosition(
     (position) => {
