@@ -1,0 +1,52 @@
+name: CI/CD weather-app
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  check-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получение кода
+        uses: actions/checkout@v4
+
+      - name: Установка Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Проверка синтаксиса JavaScript
+        run: node --check script.js
+
+      - name: Проверка наличия обязательных файлов
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+
+      - name: Подготовка артефакта сайта
+        run: mkdir -p site && cp index.html style.css script.js site/
+
+      - name: Сохранение собранного сайта как артефакта
+        uses: actions/upload-artifact@v4
+        with:
+          name: weather-site
+          path: site/
+
+      - name: Публикация на GitHub Pages
+        if: success()
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+
+      - name: Развертывание GitHub Pages
+        if: success()
+        uses: actions/deploy-pages@v4
